@@ -249,7 +249,7 @@ def main() -> None:
             cls_name = model_manager.model.names.get(cls_id, str(cls_id))
             conf_val = float(box.conf[0].item())
             xyxy = box.xyxy[0].cpu().numpy().astype(int)
-            xmin, ymin, xmax, ymax = xyxy
+            xmin, ymin, xmax, ymax = map(int, xyxy)
 
             # Width and height calculations
             bbox_width = xmax - xmin

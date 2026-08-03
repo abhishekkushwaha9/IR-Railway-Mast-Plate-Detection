@@ -1,5 +1,5 @@
 """
-YOLO License Plate Detection Hub - Modern Streamlit Application
+YOLO IR Railway Mast Plate Detection Hub - Modern Streamlit Application
 """
 
 import io
@@ -26,8 +26,8 @@ from src.utils import (
 
 # Set page configuration
 st.set_page_config(
-    page_title="AI License Plate Recognition Hub",
-    page_icon="🚗",
+    page_title="IR Railway Mast Plate Detection Hub",
+    page_icon="🚂",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -57,9 +57,9 @@ def main() -> None:
     apply_custom_style()
 
     # Title & Subtitle
-    st.markdown('<h1 class="main-title">🚗 License Plate Detection Hub</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="main-title">🚂 IR Railway Mast Plate Detection Hub</h1>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="main-subtitle">A high-performance AI recognition dashboard powered by Python, YOLO11, OpenCV, and ONNX.</p>',
+        '<p class="main-subtitle">A high-performance AI recognition dashboard for Indian Railways Overhead Equipment (OHE) mast plates, powered by Python, YOLO11, OpenCV, and ONNX.</p>',
         unsafe_allow_html=True,
     )
 
@@ -279,7 +279,7 @@ def main() -> None:
 
         # Display Crops Gallery
         if cropped_plates_gallery:
-            st.markdown("### 🔍 Extracted License Plates")
+            st.markdown("### 🔍 Extracted OHE Mast Plates")
             num_crops = len(cropped_plates_gallery)
             cols = st.columns(min(num_crops, 5))
             for idx, (det_num, cname, cscore, crop_img) in enumerate(cropped_plates_gallery):
@@ -355,7 +355,7 @@ def main() -> None:
 
     else:
         st.warning(
-            "⚠️ No license plates detected with current settings. Try decreasing the Confidence Threshold in the sidebar."
+            "⚠️ No OHE mast plates detected with current settings. Try decreasing the Confidence Threshold in the sidebar."
         )
 
 

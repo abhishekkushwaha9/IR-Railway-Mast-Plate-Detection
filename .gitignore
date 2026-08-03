@@ -121,6 +121,7 @@ venv.bak/
 
 # Large weights and datasets
 *.pt
+!best.pt
 *.onnx
 *.zip
 *.tar.gz

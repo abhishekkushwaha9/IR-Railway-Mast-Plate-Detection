@@ -69,9 +69,11 @@ def main() -> None:
     st.sidebar.markdown("### ⚙️ Inference Controls")
 
     # Find model weights in workspace with fallback
-    default_model_path = "./best.pt"
-    if not os.path.exists(default_model_path):
-        default_model_path = r"C:\Users\abhis\Downloads\ir_plate_dataset\best.pt"
+    default_model_path = "best.pt"
+    if not os.path.exists(default_model_path) and os.name == "nt":
+        fallback_path = r"C:\Users\abhis\Downloads\ir_plate_dataset\best.pt"
+        if os.path.exists(fallback_path):
+            default_model_path = fallback_path
 
     model_path = st.sidebar.text_input(
         "Weights File Path",
